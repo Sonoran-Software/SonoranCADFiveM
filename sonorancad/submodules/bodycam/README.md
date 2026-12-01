@@ -42,6 +42,31 @@ The housing, logo, and light share a single 1536 × 1024 coordinate system in
 `core/client_nui/bodycam_screen.html`. This keeps them aligned at every HUD size
 and screen corner. The old separate `light_off.png` layer is no longer used.
 
+## Save clips to Copium
+
+Recorded clips normally go to the CAD, which keeps them for 24 hours. With
+[Copium](https://copium.pics), clips are saved to your Copium team's storage
+instead and their links are registered with the CAD, so they stay attached to
+records.
+
+1. Install and start the `copium` resource, version 1.3.2 or newer (copium.pics → Apps → FiveM).
+2. In Copium, make a team key (Teams → your server → Integrations) and paste it
+   into the copium resource's `config.lua` as `Config.Token`.
+3. In CAD Admin → FiveM Server Configuration, select this server and turn on the **Copium** plugin. Confirm **Bodycam recordings** is enabled and restart the CAD resource.
+
+The bodycam detects Copium each time it saves a clip, including when Copium
+starts or stops after the CAD resource. Missing or disabled Copium settings keep uploads on the CAD.
+
+By default each clip is also locked in the team's evidence locker (when the team
+has it turned on); turn off **Lock in evidence locker** under **Copium → Bodycam recordings** to skip that. Clips
+are filed under `bodycam/<unit number>` in the team's storage and tagged with
+the officer's CAD account (`communityUserId`). Their links stay public, because
+CAD viewers don't have Copium accounts.
+
+If the copium resource isn't running, the clip is uploaded to the CAD as usual.
+Saving or registration failures also fall back to the CAD and log the reason.
+The clip limits (120 seconds, 6 MB) are the same either way. Turn off **Save to Copium** under **Bodycam recordings** to always use the CAD for clips.
+
 ## Artwork sources
 
 Both logo variants are rendered from the exact icon paths in the official
