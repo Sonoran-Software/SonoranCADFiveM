@@ -3,7 +3,7 @@ games {'gta5'}
 
 author 'Sonoran CAD'
 description 'Sonoran CAD FiveM Integration'
-version '4.0.129'
+version '4.0.130'
 
 shared_scripts {
     'submodules/ersintegration/sh_date_helpers.lua'
