@@ -26,6 +26,24 @@ The FiveM resource now uses the CAD link flow on API v2.
 - Third-party resources can read the CAD community ID, server ID, and linked `communityUserId` through exports documented in [sonorancad/LINKING_V2.md](sonorancad/LINKING_V2.md).
 - Tablet/iframe integrations can forward SSO data through the server events documented in [sonorancad/LINKING_V2.md](sonorancad/LINKING_V2.md).
 
+## Copium storage
+
+Copium is off by default. In CAD Admin, open the FiveM Server Configuration
+for your server, select **Copium**, and enable the plugin. The Bodycam
+recordings and Printed records sections let you independently turn each
+workflow off, choose its folder, or change its evidence locking.
+
+Install Copium 1.3.2 or newer from copium.pics → Apps → FiveM, configure its
+`Config.Token` with a Copium team key, and start it. Restart the CAD resource
+after changing its configuration. Missing or disabled Copium configuration,
+a stopped resource, or a save failure keeps the normal CAD upload or print link.
+
+**Public links:** Anyone with a saved link can open the clip or PDF without a
+Copium account. Evidence locking does not make the link private. Only enable
+this in communities where public links are acceptable. See the
+[bodycam guide](sonorancad/submodules/bodycam/README.md#save-clips-to-copium)
+for clip limits and folder behavior.
+
 ## Development Bounties
 Get PAID to contribute to the open source project!!!
 
